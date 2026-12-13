@@ -39,10 +39,51 @@ jobs:
       - name: Syntax check
         run: npm run check
 
+      # electron-builder uploads its files in parallel, and each upload creates
+      # the release if it can't find one. With no release yet, two uploads can
+      # each create a draft and split the files between them (this happened
+      # with v0.13.2). Creating the draft first gives them one to share.
+      - name: Create draft release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            echo "Release ${GITHUB_REF_NAME} already exists; electron-builder will upload to it."
+          else
+            gh release create "${GITHUB_REF_NAME}" --draft --verify-tag \
+              --title "${GITHUB_REF_NAME#v}" --notes "Release notes to follow."
+          fi
+
       - name: Build & publish Windows installer
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-builder --win --ia32 --publish always
+
+      # Fail loudly if the files still ended up split or missing, so a broken
+      # draft is never published to the auto-updater.
+      - name: Check the release has every file
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          match="select(.tag_name == \"${GITHUB_REF_NAME}\" or (.draft and .name == \"${version}\"))"
+          count=$(gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=100" --jq "[.[] | ${match}] | length")
+          if [ "$count" -ne 1 ]; then
+            echo "::error::Expected 1 release for ${GITHUB_REF_NAME}, found ${count}. Fix this before publishing the draft."
+            exit 1
+          fi
+          assets=$(gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=100" --jq ".[] | ${match} | .assets[].name")
+          for f in "JustDanceRequests-Setup-${version}-ia32.exe" "JustDanceRequests-Setup-${version}-ia32.exe.blockmap" latest.yml; do
+            if ! grep -qxF "$f" <<<"$assets"; then
+              echo "::error::${f} is missing from the ${GITHUB_REF_NAME} release."
+              exit 1
+            fi
+          done
+          echo "One release with the installer, blockmap and latest.yml."
 
       - name: Apply release notes to draft
         if: startsWith(github.ref, 'refs/tags/')
