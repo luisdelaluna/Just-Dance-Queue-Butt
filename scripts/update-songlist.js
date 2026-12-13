@@ -24,7 +24,7 @@ const SONGS_PATH = path.join(ROOT, "data", "songs.json");
 const XLSX_PATH = path.join(ROOT, "songlist.xlsx");
 const STATE_PATH = path.join(ROOT, "data", "songlist-sync.json");
 const API = "https://justdance.fandom.com/api.php";
-const USER_AGENT = "JustDanceQueueButt-songlist/1.0 (+https://github.com/wl03355609/Just-Dance-Queue-Butt)";
+const USER_AGENT = "JustDanceQueueButt-songlist/1.0 (+https://github.com/luisdelaluna/Just-Dance-Queue-Butt)";
 // Boxed games whose wiki pages are still checked for late additions.
 const TRACKED_GAMES = 2;
 

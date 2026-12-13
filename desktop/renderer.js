@@ -426,7 +426,7 @@ window.jdApp.checkForUpdate({ visible: false }).then(renderUpdateState).catch(()
 
 footerReleasesLink.addEventListener("click", (event) => {
   event.preventDefault();
-  window.jdApp.openReleasePage("https://github.com/wl03355609/Just-Dance-Queue-Butt/releases/latest");
+  window.jdApp.openReleasePage("https://github.com/luisdelaluna/Just-Dance-Queue-Butt/releases/latest");
 });
 
 window.jdApp.checkSonglist().then(renderSonglistState).catch(() => {
