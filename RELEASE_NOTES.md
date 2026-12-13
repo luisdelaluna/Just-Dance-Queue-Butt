@@ -1,11 +1,9 @@
-## 0.13.1 — Dark mode polish
+## 0.13.2 — Security and update fixes
 
-Fixes for the new themes, plus an app icon.
+A maintenance release: updated building blocks and a new download address.
 
-- **Dark mode no longer flashes light** — the overlay and dashboard now open straight in your theme and mode, so OBS and the browser don't show a white flash while loading.
-- **Dark mode sticks** — picking another theme keeps light or dark the way you set it instead of resetting it.
-- **Easier to read in dark mode** — Dance Floor Poster and Sticker Pop got darker backgrounds and clearer badges, dividers and links.
-- **Clearer labels** — the queue buttons say "Open Queue" and "Close Queue", and the status strip says "Queue status".
-- **Just Dance icon** — the dashboard and overlay tabs now show a JD icon.
+- **Security updates** — the app now runs on the latest Electron 42 and an updated auto-updater, which clears the security alerts on the older versions.
+- **New Just Dance editions just work** — when the song list gains a new game, it shows up in Filtering Games and works as a game filter in chat requests, without waiting for an app update.
+- **New GitHub address** — the project moved to `github.com/luisdelaluna/Just-Dance-Queue-Butt`. Update checks, the song list download, the release page and the About dialog all use the new address.
 
 The auto-updater will install this on launch as usual.
