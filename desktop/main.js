@@ -8,8 +8,8 @@ const { lanUrls } = require("../src/util");
 const DEFAULT_PORT = 3000;
 const DEFAULT_GAMES = ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "decades", "plus"];
 const CHAT_SCOPES = ["chat:read", "chat:edit"];
-const RELEASES_PAGE_URL = "https://github.com/wl03355609/Just-Dance-Queue-Butt/releases/latest";
-const SONGLIST_URL = "https://raw.githubusercontent.com/wl03355609/Just-Dance-Queue-Butt/main/data/songs.json";
+const RELEASES_PAGE_URL = "https://github.com/luisdelaluna/Just-Dance-Queue-Butt/releases/latest";
+const SONGLIST_URL = "https://raw.githubusercontent.com/luisdelaluna/Just-Dance-Queue-Butt/main/data/songs.json";
 
 // Fill in your Twitch Developer App Client ID here before building.
 // Register at https://dev.twitch.tv/console/apps — use Device Code Grant, no redirect URI needed.
@@ -723,14 +723,14 @@ function showAboutDialog() {
     type: "info",
     title: "About Just Dance Butt",
     message: "Just Dance Butt",
-    detail: `Version ${version}\n\nA local Twitch chat song request queue for Just Dance streamers.\n\nhttps://github.com/wl03355609/Just-Dance-Queue-Butt`,
+    detail: `Version ${version}\n\nA local Twitch chat song request queue for Just Dance streamers.\n\nhttps://github.com/luisdelaluna/Just-Dance-Queue-Butt`,
     buttons: ["OK", "View on GitHub"],
     defaultId: 0,
     cancelId: 0,
     noLink: true
   }).then((result) => {
     if (result.response === 1) {
-      shell.openExternal("https://github.com/wl03355609/Just-Dance-Queue-Butt");
+      shell.openExternal("https://github.com/luisdelaluna/Just-Dance-Queue-Butt");
     }
   });
 }

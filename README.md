@@ -4,9 +4,9 @@ A local Twitch chat request bot for Just Dance streams. Viewers request songs wi
 
 ## Links
 
-- Desktop bot releases: <https://github.com/wl03355609/Just-Dance-Queue-Butt/releases/latest>
-- Android companion project: <https://github.com/wl03355609/Just-Dance-Android-Companion>
-- Android companion releases: <https://github.com/wl03355609/Just-Dance-Android-Companion/releases/latest>
+- Desktop bot releases: <https://github.com/luisdelaluna/Just-Dance-Queue-Butt/releases/latest>
+- Android companion project: <https://github.com/luisdelaluna/Just-Dance-Android-Companion>
+- Android companion releases: <https://github.com/luisdelaluna/Just-Dance-Android-Companion/releases/latest>
 
 ## Android Companion
 
